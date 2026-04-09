@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <!-- Aqui o navegador carrega o estilo da página -->
+    <link rel="stylesheet" href="catalogo.css">
+    <!-- Ícones bonitinhos usados no menu -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonte Roboto para deixar o texto bonito -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar: essa parte fica fixa no topo da página -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <!-- Logo da Netflix, só para mostrar quem é o site -->
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+                alt="Netflix">
+            <nav>
+                <ul class="nav-links">
+                    <!-- Cada link é uma opção do menu -->
+                    <li><a href="#" class="active home-link">Início</a></li>
+                    <li class="genres-container">
+                        <a href="#" class="movies-link">Filmes</a>
+                        <div class="genres-panel movies-panel" role="menu" aria-label="Gêneros de filmes">
+                            <ul>
+                                <li>Terror</li>
+                                <li>Ação</li>
+                                <li>Comédia</li>
+                                <li>Drama</li>
+                                <li>Ficção científica</li>
+                                <li>Animação</li>
+                                <li>Documentário</li>
+                                <li>Aventura</li>
+                                <li>Romance</li>
+                                <li>Fantasia</li>
+                                <li>Suspense</li>
+                                <li>Thriller</li>
+                                <li>Histórico</li>
+                                <li>Musical</li>
+                                <li>Biografia</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="genres-container">
+                        <a href="#" class="series-link">Séries</a>
+                        <div class="genres-panel series-panel" role="menu" aria-label="Gêneros de séries">
+                            <ul>
+                                <li>Animes</li>
+                                <li>Ação</li>
+                                <li>Suspense</li>
+                                <li>Comédia</li>
+                                <li>Drama</li>
+                                <li>Fantasia</li>
+                                <li>Ficção científica</li>
+                                <li>Policial</li>
+                                <li>Romance</li>
+                                <li>História</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="#">Jogos</a></li>
+                    <li><a href="#">Bombando</a></li>
+                    <li><a href="#">Minha lista</a></li>
+                    <li><a href="https://www.linkedin.com/in/stefanylopes">LinkedIn</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="navbar-right">
+            <!-- Ícone de busca para parecer uma plataforma real -->
+            <i class="fas fa-search icon"></i>
+            <!-- Nome do perfil que aparece no topo -->
+            <a href="../../index.html" class="kids-link">Seu nome</a>
+            <div class="nav-notification">
+                <!-- Sininho de notificações com um número -->
+                <i class="fas fa-bell icon"></i>
+                <span class="notification-badge">42</span>
+                <div class="notification-panel" aria-label="Notificações" role="dialog">
+                    <div class="notification-panel-header">
+                        <span>Notificações</span>
+                        <small>Netflix</small>
+                    </div>
+                    <ul class="notification-list">
+                        <li class="notification-item">
+                            <strong>Novo episódio disponível</strong>
+                            <span>O episódio mais recente da sua série chegou.</span>
+                        </li>
+                        <li class="notification-item">
+                            <strong>Filme adicionado</strong>
+                            <span>Um novo título foi adicionado à sua lista.</span>
+                        </li>
+                        <li class="notification-item">
+                            <strong>Recomendação personalizada</strong>
+                            <span>Veja algo parecido com o que você gosta.</span>
+                        </li>
+                        <li class="notification-item">
+                            <strong>Continue assistindo</strong>
+                            <span>Você parou no meio do episódio. Volte agora.</span>
+                        </li>
+                        <li class="notification-item">
+                            <strong>Nova temporada</strong>
+                            <span>Sua série favorita ganhou uma nova temporada.</span>
+                        </li>
+                        <li class="notification-item">
+                            <strong>Assistir em 4K</strong>
+                            <span>Agora disponível em alta qualidade para você.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <a href="#" class="profile-menu" style="text-decoration: none; color: inherit;">
+                <!-- Foto pequena do perfil do usuário -->
+                <img class="profile-icon" src="https://i.pravatar.cc/40?img=32"
+                    alt="Profile">
+                <i class="fas fa-caret-down icon" style="font-size: 14px; margin-left: 5px;"></i>
+            </a>
+            <div class="profile-switcher" role="menu" aria-label="Trocar perfil">
+                <div class="profile-switcher-header">Trocar perfil</div>
+                <ul class="profile-switcher-list"></ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sliders Container: a área onde os filmes aparecem -->
+    <main class="sliders-container" id="main-content">
+        <!-- Aqui o JavaScript coloca as linhas de filmes e séries -->
+    </main>
+
+    <!-- Footer: o rodapé lá embaixo com vários links -->
+    <footer>
+        <div class="footer-content">
+            <ul class="footer-links">
+                <!-- Esses links são só para deixar a página parecida com um site de verdade -->
+                <li><a href="#" target="_blank">Perguntas frequentes</a></li>
+                <li><a href="#" target="_blank">Centro de ajuda</a></li>
+                <li><a href="#" target="_blank">Conta</a></li>
+                <li><a href="#" target="_blank">Imprensa</a></li>
+                <li><a href="#" target="_blank">Relações com investidores</a></li>
+                <li><a href="#" target="_blank">Carreiras</a></li>
+                <li><a href="#" target="_blank">Formas de assistir</a></li>
+                <li><a href="#" target="_blank">Termos de uso</a></li>
+                <li><a href="#" target="_blank">Privacidade</a></li>
+                <li><a href="#" target="_blank">Preferências de cookies</a></li>
+                <li><a href="#" target="_blank">Informações corporativas</a></li>
+                <li><a href="#" target="_blank">Entre em contato</a></li>
+                <li><a href="#" target="_blank">Teste de velocidade</a></li>
+                <li><a href="#" target="_blank">Avisos legais</a></li>
+                <li><a href="#" target="_blank">Só na Netflix</a></li>
+            </ul>
+             <a href="#" target="_blank">
+                <p class="assinatura">@ 2026.projeto, Stefany.</p>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Aqui o browser carrega o JavaScript que faz a página funcionar -->
+    <script>
+        const categories = [
+            {
+                title: "Épicos",
+                items: [
+                    {
+                        img: "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg",
+                        top10: true,
+                        badge: "Clássico",
+                        badgeColor: "red",
+                        progress: 0,
+                        youtube: "https://www.youtube.com/watch?v=bLvqoHBptjg"
+                    },
+                    {
+                        img: "https://aventurasnahistoria.com.br/wp-content/uploads/entretenimento/gladiador_2_VvnGVes.jpg",
+                        progress: 0,
+                        youtube: "https://www.youtube.com/watch?v=cXg62-t8BWs"
+                    },
+                    {
+                        img: "https://i.ytimg.com/vi/OQgySPQ5M3Y/maxresdefault.jpg",
+                        progress: 0,
+                        youtube: "https://www.youtube.com/watch?v=zckJCxYxn1g"
+                    },
+                    {
+                        img: "https://ingresso-a.akamaihd.net/img/cinema/cartaz/14413-destaque.jpg",
+                        progress: 0,
+                        youtube: "https://www.youtube.com/watch?v=a06zxOyQrAs"
+                    },
+                ]
+            },
+            {
+                title: "Séries",
+                items: [
+                    {
+                        img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjzSqwyaRktn8zOczvYfNDOCTbDn4342mkMftP9-oeSU1PtxlY3XRlSM1YcFM_A84nZtyoPRAL9T-2TFHOVI3eLwHWSZb_dtTyPP7eP91sraTVKBmu5BkZSLg75ajUPd8GexKAP2ybX930/s640/maxresdefault.jpg",
+                        top10: true,
+                        badge: "Nova temporada",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUEMhUvhmETzUBSeyHas6Tave88FmKXr7yGXyAO1wt1EqnIHt9Aud9rSSJ1NFIO-cQpaYv_jdaO3PgI6an7yeeDu5FRlpwp0diuTq1-vFSQIUm8ZTsJUUsy9G-7IS5Ya7kjDIY5LxnP4o/s1600/sex+education+-+primeira+temporada.png",
+                        top10: true,
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://portalleodias.com/diversos/wp-content/uploads/2025/07/p18974714_b_h10_ao-750x375.jpg",
+                        badge: "Novo episódio",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://blackcompany.com.br/wp-content/uploads/2026/01/one-piece-serie-capa.jpg",
+                        badge: "Novidade",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                ]
+            },
+            {
+                title: "Continue assistindo",
+                items: [
+                    {
+                        img: "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/b011618c-6aff-49d0-aeca-408c5df6dbe8/compose?aspectRatio=1.78&format=webp&width=1200",
+                        top10: true,
+                        progress: 65,
+                        badge: "Nova temporada",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUEMhUvhmETzUBSeyHas6Tave88FmKXr7yGXyAO1wt1EqnIHt9Aud9rSSJ1NFIO-cQpaYv_jdaO3PgI6an7yeeDu5FRlpwp0diuTq1-vFSQIUm8ZTsJUUsy9G-7IS5Ya7kjDIY5LxnP4o/s1600/sex+education+-+primeira+temporada.png",
+                        top10: true,
+                        progress: 10,
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://upload.wikimedia.org/wikipedia/pt/e/e0/The_Vampire_Diaries_season_8_poster.jpg",
+                        badge: "Novo episódio",
+                        progress: 89,
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://i0.wp.com/nanossaestante.com.br/wp-content/uploads/2018/03/YoungSheldon-2000.jpg?resize=640%2C360&ssl=1",
+                        badge: "Novidade",
+                        progress: 25,
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                ]
+            },
+            {
+                title: "Para maratonar",
+                items: [
+                    {
+                        img: "https://cinepop.com.br/wp-content/uploads/2020/04/scream-cinepop4-1.jpg",
+                        top10: true,
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://i0.wp.com/screenhub.blog/wp-content/uploads/2022/10/a02ab9ca04115d59191e4a9d6fef86c27ccc2fbc.jpg?fit=1200%2C675&ssl=1",
+                        top10: true,
+                        badge: "Novidade",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://cinepop.com.br/wp-content/uploads/2023/04/panico-3-696x348.png.webp",
+                        top10: true,
+                        badge: "Novo episódio",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                    {
+                        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqZe6fc3KCq5Lp4W_IJmDNKshFevsarveY8Q&s",
+                        top10: true,
+                        badge: "Novo episódio",
+                        badgeColor: "red",
+                        youtube: "#"
+                    },
+                ]
+            }
+        ];
+
+        function getYouTubeId(url) {
+            if (!url) return "7RUA0IOfar8";
+            if (url.includes('v=')) {
+                return url.split('v=')[1].split('&')[0];
+            }
+            return url.split('/').pop();
+        }
+
+        function getRandomMatchScore() {
+            return Math.floor(Math.random() * 20 + 80);
+        }
+
+        function getRandomDuration(hasProgress) {
+            return hasProgress ? '10 temporadas' : '2h ' + Math.floor(Math.random() * 59) + 'm';
+        }
+
+        function getRandomAgeBadge() {
+            return Math.random() > 0.5 ? { text: 'A16', class: 'red-accent' } : { text: '16', class: '' };
+        }
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            if (item.progress) {
+                card.classList.add('has-progress');
+            }
+
+            const img = document.createElement('img');
+            img.src = item.img;
+            img.alt = `Movie cover`;
+
+            const iframe = document.createElement('iframe');
+            iframe.frameBorder = '0';
+            iframe.allow = 'autoplay; encrypted-media';
+
+            const videoId = getYouTubeId(item.youtube);
+
+            card.appendChild(iframe);
+            card.appendChild(img);
+
+            const ageBadge = getRandomAgeBadge();
+
+            const details = document.createElement('div');
+            details.className = 'card-details';
+            details.innerHTML = `
+                <div class="details-buttons">
+                    <div class="left-buttons">
+                        <button class="btn-icon btn-play-icon"><i class="fas fa-play" style="margin-left:2px;"></i></button>
+                        ${item.progress ? '<button class="btn-icon"><i class="fas fa-check"></i></button>' : '<button class="btn-icon"><i class="fas fa-plus"></i></button>'}
+                        <button class="btn-icon"><i class="fas fa-thumbs-up"></i></button>
+                    </div>
+                    <div class="right-buttons">
+                        <button class="btn-icon"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                </div>
+                <div class="details-info">
+                    <span class="match-score">${getRandomMatchScore()}% relevante</span>
+                    <span class="age-badge ${ageBadge.class}">${ageBadge.text}</span>
+                    <span class="duration">${getRandomDuration(item.progress)}</span>
+                    <span class="resolution">HD</span>
+                </div>
+                <div class="details-tags">
+                    <span>Empolgante</span>
+                    <span>Animação</span>
+                    <span>Ficção</span>
+                </div>
+            `;
+            card.appendChild(details);
+
+            if (item.progress) {
+                const pbContainer = document.createElement('div');
+                pbContainer.className = 'progress-bar-container';
+                const pbValue = document.createElement('div');
+                pbValue.className = 'progress-value';
+                pbValue.style.width = `${item.progress}%`;
+                pbContainer.appendChild(pbValue);
+                card.appendChild(pbContainer);
+            }
+
+            let playTimeout;
+
+            card.addEventListener('mouseenter', () => {
+                const rect = card.getBoundingClientRect();
+                const windowWidth = window.innerWidth;
+
+                if (rect.left < 100) {
+                    card.classList.add('origin-left');
+                } else if (rect.right > windowWidth - 100) {
+                    card.classList.add('origin-right');
+                }
+
+                playTimeout = setTimeout(() => {
+                    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&modestbranding=1&loop=1&playlist=${videoId}`;
+                    iframe.classList.add('playing');
+                    img.classList.add('playing-video');
+                }, 600);
+            });
+
+            card.addEventListener('mouseleave', () => {
+                clearTimeout(playTimeout);
+                iframe.classList.remove('playing');
+                img.classList.remove('playing-video');
+                iframe.src = '';
+                card.classList.remove('origin-left');
+                card.classList.remove('origin-right');
+            });
+
+            return card;
+        }
+
+        function createCarousel(category) {
+            const section = document.createElement('div');
+            section.className = 'slider-section';
+
+            const header = document.createElement('div');
+            header.className = 'slider-header';
+
+            const title = document.createElement('h2');
+            title.className = 'slider-title';
+            title.innerText = category.title;
+
+            const indicators = document.createElement('div');
+            indicators.className = 'slider-indicators';
+
+            header.appendChild(title);
+            header.appendChild(indicators);
+            section.appendChild(header);
+
+            const row = document.createElement('div');
+            row.className = 'movie-row';
+
+            category.items.forEach(item => {
+                const card = createCard(item);
+                row.appendChild(card);
+            });
+
+            section.appendChild(row);
+            return section;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const profiles = [
+                { name: 'Manu', image: 'https://pt.quizur.com/_image?href=https%3A%2F%2Fimg.quizur.com%2Ff%2Fimg64b59c6949c373.71867968.jpg%3FlastEdited%3D1689623665&w=400&h=400&f=webp' },
+                { name: 'Carlos', image: 'https://pbs.twimg.com/media/FS9mi0GWQAIlBxS.jpg' },
+                { name: 'Ana', image: 'https://wallpapers.com/images/hd/cute-anime-profile-pictures-5oeu8awto5uph11d.jpg' },
+                { name: 'Stefany', image: 'https://pt.quizur.com/_image?href=https://img.quizur.com/f/img64b59308413cc8.47598305.jpg?lastEdited=1689622068&w=600&h=600&f=webp' }
+            ];
+
+            const kidsLink = document.querySelector('.kids-link');
+            const profileIcon = document.querySelector('.profile-icon');
+            const profileSwitcher = document.querySelector('.profile-switcher');
+            const profileMenu = document.querySelector('.profile-menu');
+            const profileSwitcherList = document.querySelector('.profile-switcher-list');
+
+            const getActiveProfileName = () => localStorage.getItem('perfilAtivoNome') || profiles[0].name;
+            const getActiveProfileImage = () => localStorage.getItem('perfilAtivoImagem') || profiles[0].image;
+
+            function updateActiveProfileDisplay() {
+                if (kidsLink) kidsLink.textContent = getActiveProfileName();
+                if (profileIcon) profileIcon.src = getActiveProfileImage();
+            }
+
+            function setActiveProfile(profile) {
+                localStorage.setItem('perfilAtivoNome', profile.name);
+                localStorage.setItem('perfilAtivoImagem', profile.image);
+                updateActiveProfileDisplay();
+            }
+
+            updateActiveProfileDisplay();
+
+            function renderProfileSwitcher() {
+                if (!profileSwitcherList) return;
+                const activeProfileName = getActiveProfileName();
+                profileSwitcherList.innerHTML = '';
+                profiles.forEach(profile => {
+                    if (profile.name === activeProfileName) return;
+                    const item = document.createElement('li');
+                    item.className = 'profile-choice';
+                    item.innerHTML = `
+                        <img src="${profile.image}" alt="${profile.name}">
+                        <span>${profile.name}</span>
+                    `;
+                    item.addEventListener('click', () => {
+                        setActiveProfile(profile);
+                        if (profileSwitcher) profileSwitcher.classList.remove('open');
+                    });
+                    profileSwitcherList.appendChild(item);
+                });
+            }
+
+            if (profileMenu && profileSwitcher) {
+                profileMenu.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    renderProfileSwitcher();
+                    profileSwitcher.classList.toggle('open');
+                });
+
+                document.addEventListener('click', (event) => {
+                    if (!profileMenu.contains(event.target) && !profileSwitcher.contains(event.target)) {
+                        profileSwitcher.classList.remove('open');
+                    }
+                });
+            }
+
+            const container = document.getElementById('main-content');
+            if (container) {
+                categories.forEach(category => {
+                    const carousel = createCarousel(category);
+                    container.appendChild(carousel);
+                });
+            }
+
+            const homeLink = document.querySelector('.home-link');
+            if (homeLink) {
+                homeLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    window.location.reload();
+                });
+            }
+
+            const moviesLink = document.querySelector('.movies-link');
+            const moviesPanel = document.querySelector('.movies-panel');
+            const seriesLink = document.querySelector('.series-link');
+            const seriesPanel = document.querySelector('.series-panel');
+
+            if (moviesLink && moviesPanel) {
+                moviesLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    moviesPanel.classList.toggle('open');
+                    seriesPanel?.classList.remove('open');
+                });
+            }
+
+            if (seriesLink && seriesPanel) {
+                seriesLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    seriesPanel.classList.toggle('open');
+                    moviesPanel?.classList.remove('open');
+                });
+            }
+
+            document.addEventListener('click', (event) => {
+                if (moviesPanel && !moviesLink.contains(event.target) && !moviesPanel.contains(event.target)) {
+                    moviesPanel.classList.remove('open');
+                }
+                if (seriesPanel && !seriesLink.contains(event.target) && !seriesPanel.contains(event.target)) {
+                    seriesPanel.classList.remove('open');
+                }
+            });
+
+            const notificationButton = document.querySelector('.nav-notification');
+            if (notificationButton) {
+                const notificationPanel = notificationButton.querySelector('.notification-panel');
+
+                notificationButton.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    if (notificationPanel) {
+                        notificationPanel.classList.toggle('open');
+                    }
+                });
+
+                document.addEventListener('click', (event) => {
+                    if (notificationPanel && !notificationButton.contains(event.target)) {
+                        notificationPanel.classList.remove('open');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

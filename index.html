@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" style="height: 40px;">
+        </a>
+    </header>
+
+    <main>
+        <section aria-labelledby="who-watches">
+            <h2 id="who-watches">Quem está assistindo?</h2>
+            <ul class="profile-list">
+                <li class="profile">
+                    <figure>
+                        <a href="./netflix-plataform-main/catalogo/catalogo.html" class="profile-link" data-profile-name="Manu" data-profile-image="https://i.pravatar.cc/150?img=32">
+                            <img src="https://pt.quizur.com/_image?href=https%3A%2F%2Fimg.quizur.com%2Ff%2Fimg64b59c6949c373.71867968.jpg%3FlastEdited%3D1689623665&w=400&h=400&f=webp" alt="Avatar do Manu">
+                            <figcaption>Manu</figcaption>
+                        </a>
+                    </figure>
+                </li>
+                <li class="profile">
+                    <figure>
+                        <a href="./netflix-plataform-main/catalogo/catalogo.html" class="profile-link" data-profile-name="Carlos" data-profile-image="https://i.pravatar.cc/150?img=33">
+                            <img src="https://pbs.twimg.com/media/FS9mi0GWQAIlBxS.jpg" alt="Avatar do Carlos">
+                            <figcaption>Carlos</figcaption>
+                        </a>
+                    </figure>
+                </li>
+                <li class="profile">
+                    <figure>
+                        <a href="./netflix-plataform-main/catalogo/catalogo.html" class="profile-link" data-profile-name="Ana" data-profile-image="https://i.pravatar.cc/150?img=34">
+                            <img src="https://wallpapers.com/images/hd/cute-anime-profile-pictures-5oeu8awto5uph11d.jpg" alt="Avatar da Ana">
+                            <figcaption>Ana</figcaption>
+                        </a>
+                    </figure>
+                </li>
+                <li class="profile">
+                    <figure>
+                        <a href="./netflix-plataform-main/catalogo/catalogo.html" class="profile-link" data-profile-name="Stefany" data-profile-image="https://pt.quizur.com/_image?href=https://img.quizur.com/f/img64b59308413cc8.47598305.jpg?lastEdited=1689622068&w=600&h=600&f=webp">
+                            <img src="https://pt.quizur.com/_image?href=https://img.quizur.com/f/img64b59308413cc8.47598305.jpg?lastEdited=1689622068&w=600&h=600&f=webp" alt="Avatar da Stefany">
+                            <figcaption>Stefany</figcaption>
+                        </a>
+                    </figure>
+                </li>
+            </ul>
+            <button class="manage-profiles">Gerenciar Perfis</button>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileLinks = document.querySelectorAll('.profile-link');
+            profileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const name = link.dataset.profileName;
+                    const image = link.dataset.profileImage;
+                    if (name) {
+                        localStorage.setItem('perfilAtivoNome', name);
+                    }
+                    if (image) {
+                        localStorage.setItem('perfilAtivoImagem', image);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
